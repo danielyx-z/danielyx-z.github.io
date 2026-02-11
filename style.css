@@ -18,12 +18,14 @@ section {
   padding: 0 1rem;
 }
 
+.gallery {
+  display: flex;
+  gap: 20px;
+}
+
 img {
   width: 100%;
   max-width: 400px;
-  display: block;
-  margin-bottom: 1rem;
-  border-radius: 8px;
 }
 
 footer {
