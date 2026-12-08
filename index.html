@@ -108,6 +108,11 @@
     #keys span { color: var(--faint); }
     #keys kbd { display: inline-block; min-width: 20px; margin-right: 3px; padding: 1px 5px; text-align: center; font-size: 10.5px; font-weight: 500; line-height: 1.6; margin-left: 0; opacity: 1;
       color: var(--ink); background: #ffffff0d; border: 1px solid #ffffff1f; border-bottom-width: 2px; border-radius: 5px; }
+    #go { margin-top: 34px; padding: 9px 38px; border: 1px solid #ffffff2e; border-radius: 99px; color: var(--ink); font-size: 12px;
+      letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; opacity: 0.25; }
+    #go:not(:disabled) { opacity: 1; background: #ffffff12; }
+    #go:not(:disabled):hover { background: #fff; color: #0b0c0f; }
+    #go:disabled { cursor: default; }
     #stage { margin-top: 18px; color: var(--soft); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
     #detail { margin-top: 5px; min-height: 1.5em; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
   </style>
@@ -195,10 +200,9 @@
       <div><b><kbd>W</kbd></b><span>walk</span></div>
       <div><b><kbd>A</kbd><kbd>D</kbd></b><span>side-step</span></div>
       <div><b><kbd>Q</kbd><kbd>E</kbd></b><span>turn</span></div>
-      <div><b><kbd>B</kbd></b><span>throw balls</span></div>
-      <div><b><kbd>R</kbd></b><span>reset</span></div>
       <div><b>drag</b><span>orbit camera</span></div>
     </div>
+    <button id="go" disabled>Go</button>
   </div>
   <script type="module" src="app.js" onerror="document.getElementById('stage').textContent = 'Failed to load: check the connection'"></script>
 </body>
