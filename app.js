@@ -1,9 +1,9 @@
 // The page: loads the site's files, runs sim.js in real time, and the controls (keys, places, overlays, sliders).
 import loadMujoco from "@mujoco/mujoco";
 import * as THREE from "three";
-import { DEFAULTS, Sim, loadModel, readBundle } from "./sim.js";
-import { LABEL_FONT, createGeoms, createLabel, createView } from "./view.js";
-import { LIMB_COLOURS, createOverlays } from "./viz.js";
+import { DEFAULTS, Sim, loadModel, readBundle } from "./sim.js?v=5";
+import { LABEL_FONT, createGeoms, createLabel, createView } from "./view.js?v=5";
+import { LIMB_COLOURS, createOverlays } from "./viz.js?v=5";
 
 const element = (id) => document.getElementById(id);
 const PANEL = 316; // px the controls panel covers on the right, as in index.html
@@ -175,12 +175,14 @@ async function main() {
   const start = element("go");
   element("stage").textContent = "Ready";
   element("detail").textContent = "";
-  start.disabled = false;
-  start.focus();
-  start.onclick = () => {
+  const dismiss = () => {
     element("loader").classList.add("done");
     setTimeout(() => element("loader").remove(), 700);
   };
+  if (!start) return dismiss(); // a cached page without the button
+  start.disabled = false;
+  start.focus();
+  start.onclick = dismiss;
 }
 
 main().catch((error) => {

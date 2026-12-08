@@ -1,6 +1,6 @@
 // The overlays: the foothold walker's scan and predicted footholds, the get-up planner's contacts and reference pose.
 import * as THREE from "three";
-import { SCAN } from "./sim.js";
+import { SCAN } from "./sim.js?v=5";
 
 export const LIMB_COLOURS = {
   l_foot: 0x2979ff, r_foot: 0x00b8d4, l_knee: 0x7c4dff, r_knee: 0xd500f9, l_hand: 0xff6d00, r_hand: 0xffab00,
