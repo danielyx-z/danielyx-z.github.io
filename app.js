@@ -8,20 +8,22 @@ import { LIMB_COLOURS, createOverlays } from "./viz.js";
 const element = (id) => document.getElementById(id);
 const PANEL = 316; // px the controls panel covers on the right, as in index.html
 
+const DECODED_BYTES = 25536148, DOWNLOAD_MB = 11; // the three .bin files unpacked, and what is actually sent (gzip)
+
 /** download the site's files, showing how far along they are */
 async function download(files) {
-  const seen = files.map(() => [0, 0]); // bytes received, expected
+  const seen = files.map(() => [0, 0]); // bytes received
   const show = () => {
-    const [received, expected] = [0, 1].map((k) => seen.reduce((sum, s) => sum + s[k], 0));
-    const percent = Math.min(100, (100 * received) / Math.max(expected, 1));
+    // fetch streams decoded bytes while content-length is the gzipped size, so progress is measured against the decoded total
+    const received = seen.reduce((sum, s) => sum + s[0], 0);
+    const percent = Math.min(100, (100 * received) / DECODED_BYTES);
     element("bar").style.width = `${percent}%`;
     element("percent").textContent = Math.floor(percent);
-    element("detail").textContent = `${(received / 1e6).toFixed(1)} / ${(Math.max(expected, received) / 1e6).toFixed(1)} MB`;
+    element("detail").textContent = `${(percent * DOWNLOAD_MB / 100).toFixed(1)} / ${DOWNLOAD_MB} MB`;
   };
   return Promise.all(files.map(async (name, i) => {
     const response = await fetch(name);
     if (!response.ok) throw new Error(`${name}: ${response.status}`);
-    seen[i][1] = Number(response.headers.get("content-length")) || 0;
     const chunks = [];
     for (const reader = response.body.getReader(); ; ) {
       const { done, value } = await reader.read();
