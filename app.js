@@ -172,12 +172,12 @@ async function main() {
     view.renderer.render(view.scene, view.camera);
   });
   // wait for "Go" so the controls can be read
-  const go = element("go");
+  const start = element("go");
   element("stage").textContent = "Ready";
   element("detail").textContent = "";
-  go.disabled = false;
-  go.focus();
-  go.onclick = () => {
+  start.disabled = false;
+  start.focus();
+  start.onclick = () => {
     element("loader").classList.add("done");
     setTimeout(() => element("loader").remove(), 700);
   };
